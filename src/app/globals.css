@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f3;
+  --foreground: #171411;
+  --gold: #9a8868;
+  --gold-ink: #5b554d;
+  --paper: #ffffff;
+  --line: #ece6db;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-gold: var(--gold);
+  --color-goldink: var(--gold-ink);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* the bold moment — a word in a tilted gold highlight */
+.gold-mark {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--background);
+  padding: 0 0.32em;
+  border-radius: 0.18em;
+  transform: rotate(-2deg);
+  font-style: italic;
 }
